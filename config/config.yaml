@@ -1,0 +1,49 @@
+# RAG Code Search Configuration
+
+# Embedding settings
+embedding:
+  model: "text-embedding-3-large"  # or "text-embedding-3-small" for cost savings
+  batch_size: 100  # Number of chunks to embed per API call
+  
+# Code chunking settings
+chunking:
+  context_lines: 5  # Lines of context before/after functions
+  min_function_length: 3  # Minimum lines for a function to be indexed
+  
+# Vector database settings
+vector_store:
+  type: "chroma"  # Currently only chroma is supported
+  collection_name: "code_search"
+  persist_directory: "./chroma_db"
+  distance_metric: "cosine"  # cosine, l2, or ip
+  
+# Search settings
+search:
+  semantic_weight: 0.6  # Weight for semantic vs keyword search (0-1)
+  top_k: 5  # Default number of results to return
+  use_hybrid: true  # Enable hybrid search by default
+  
+# LLM settings
+llm:
+  model: "gpt-4-turbo"  # or "gpt-3.5-turbo" for cost savings
+  temperature: 0.3  # Lower = more focused, higher = more creative
+  max_tokens: 2000  # Maximum response length
+  
+# Repository settings
+repository:
+  exclude_dirs:
+    - "venv"
+    - "env"
+    - "__pycache__"
+    - ".git"
+    - "node_modules"
+    - "dist"
+    - "build"
+    - ".pytest_cache"
+  
+  file_extensions:
+    - ".py"
+    # Add more as language support expands
+    # - ".js"
+    # - ".java"
+    # - ".go"
